@@ -172,11 +172,11 @@ try:
             logger.info("It's snowing!")
             draw_snow_pixels(current_new_snow - target_new_snow_value)
         else:
-            target_wind_value = 4
-            current_wind = check_weather_at_bridger_bowl("midway", "wind", 4)
+            target_wind_value = 0
+            current_wind = check_weather_at_bridger_bowl("alpine", "gusts", 0)
             if current_wind > target_wind_value:
                 logger.info("It's not snowing, but it IS windy.")
-                draw_wind_pixels(current_wind - target_wind_value)
+                draw_wind_pixels(current_wind // 2)
             else:
                 if current_new_snow == NO_DATA and current_wind == NO_DATA:
                     logger.info("No data fetched from any station!")
