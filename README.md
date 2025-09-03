@@ -4,7 +4,7 @@ The Bridger Bowl Blinker is a standalone device based built on the [Raspberry Pi
 
 If there's new snow at the top of Bridger lift, a pulsing (blinking) animation with falling "snowflake" pixels is displayed. Each falling pixel represents 1 inch (rounded up) of  new snow, e.g. 1 pixel = 1 inch, 2 pixels = 2 inches, etc.
 
-If there's no new snow, but the wind at Midway is > 4 mph, sideways "blowing" pixels are shown. Each pixel represents 1 mph above 4, e.g. 1 pixel = 5 mph, 2 pixels = 6 mph, etc.
+If there's no new snow, but wind gusts at Alpine are > 4 mph, sideways "blowing" pixels are shown. Each pixel represents 2 mph of gusts, e.g. 1 pixel = 2 mph gusts, 2 pixels = 4 mph gusts, etc.
 
 ## Usage
 
