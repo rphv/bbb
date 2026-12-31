@@ -112,9 +112,10 @@ def draw_snow_pixels(max_pixels):
 
         display.fill(intensity)
 
-        # if we're below the max pixels, add a new one at a random x-position
-        if len(falling_pixels) < max_pixels:
-            falling_pixels.append((random.randint(0, display.width - 1), 0))
+        # add enough pixels each frame, at random x-positions, that max_pixels can be on screen at once
+        new_pixels = min(math.ceil(max_pixels / display.height), max_pixels - len(falling_pixels), display.width)
+        for x in random.sample(range(display.width), new_pixels):
+            falling_pixels.append((x, 0))
 
         # loop over a copy of the falling pixels list so we can modify it while looping
         for pixel in falling_pixels.copy():
@@ -138,9 +139,10 @@ def draw_wind_pixels(max_pixels):
     while datetime.datetime.now() < end_time:
         display.fill(0)
 
-        # if we're below the max pixels, add a new one at a random y-position
-        if len(falling_pixels) < max_pixels:
-            falling_pixels.append((0, random.randint(0, display.height - 1)))
+        # add enough pixels each frame, at random y-positions, that max_pixels can be on screen at once
+        new_pixels = min(math.ceil(max_pixels / display.width), max_pixels - len(falling_pixels), display.height)
+        for y in random.sample(range(display.height), new_pixels):
+            falling_pixels.append((0, y))
 
         # loop over a copy of the falling pixels list so we can modify it while looping
         for pixel in falling_pixels.copy():
