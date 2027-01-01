@@ -17,8 +17,8 @@ A single lit pixel in the corner means something went wrong. Unplug it & plug it
 - [Raspberry Pi Zero WH](https://www.adafruit.com/product/3708). The "H" means the header pins are already soldered on. If Adafruit is out, try [Vilros](https://vilros.com/products/raspberry-pi-zero-wh-board-only).
 - [Adafruit 16x8 CharliePlex Bonnet, blue](https://www.adafruit.com/product/3467). It pushes onto the header pins.
 - [5V 2.5A micro USB power supply](https://www.pishop.us/product/wall-adapter-power-supply-micro-usb-2-4a-5-25v/)
-- microSD card, 8 GB or larger
-- Optional: a Pi Zero case that leaves the header pins open
+- [microSD card](https://www.pishop.us/product/microsd-card-32-gb-class-10-blank/), 8 GB or larger
+- [Flirc Pi Zero case](https://www.pishop.us/product/flirc-raspberry-pi-zero-case/). Use the top with the opening for the header pins.
 
 No soldering needed.
 
