@@ -22,9 +22,51 @@ A single lit pixel in the corner means something went wrong. Unplug it & plug it
 
 No soldering needed.
 
-## Usage
+## Connecting to Wi-Fi
 
-The Pi Zero can be configured for a specific wifi network by writing a file called `wpa_supplicant.conf` with wifi credentials to the root of the Raspberry Pi's bootable SD card.
+1. Plug in the Blinker & wait a couple of minutes.
+2. On your phone, join the Wi-Fi network named `blinker-` & a number.
+3. A setup page should open by itself. If it doesn't, go to http://10.41.0.1 in a browser.
+4. Pick your Wi-Fi network & enter its password.
+
+The `blinker-` network goes away once it's connected, & the display starts a minute or two later. If you move it or change your Wi-Fi, the `blinker-` network comes back so you can do this again.
+
+The Pi Zero W only works with 2.4 GHz Wi-Fi.
+
+## Building one
+
+Wi-Fi setup is handled by [Comitup](https://davesteele.github.io/comitup/).
+
+1. Write the "Comitup Lite 32 bit" [image](https://davesteele.github.io/comitup/latest/comitup32-lite-img-latest.html) to the SD card. 64-bit images don't work on a Pi Zero W.
+2. Put the card in the Pi, plug it in & connect it to your Wi-Fi as described above. The network is named `comitup-` & a number until setup is done.
+3. Log in with `ssh comitup@comitup-NUMBER.local`. The password is `comitup`.
+4. Run the setup script. It asks for a new password & takes a while on a Pi Zero.
+
+```
+curl -fsSLO https://raw.githubusercontent.com/rphv/bbb/main/setup.sh
+sudo sh setup.sh
+sudo reboot
+```
+
+Before giving it to someone, remove your Wi-Fi network from it. `sudo nmcli connection show` lists the names:
+
+```
+sudo nmcli connection delete "your_network_name"
+```
+
+### Networks with a username & password
+
+The setup page can't connect to networks that need a username (e.g., university wifi). Connect the Blinker to a different network first, log in with SSH & add the network:
+
+```
+sudo nmcli connection add type wifi con-name your_network_name ssid your_network_name \
+    wifi-sec.key-mgmt wpa-eap 802-1x.eap peap 802-1x.phase2-auth mschapv2 \
+    802-1x.identity your_username 802-1x.password your_password
+```
+
+## Older Blinkers
+
+Blinkers that weren't built with `setup.sh` get their wifi settings from a file called `wpa_supplicant.conf` in the root of the SD card.
 
 #### wpa_supplicant.conf
 ```
@@ -62,8 +104,7 @@ Replace `your_network_name` and `your_username` / `your_password` with the netwo
 
 ## Implementation
 
-The repository includes a bash script `rc.local` that clones this repository and starts the Python script.
-It is designed to be copied to the /etc directory of the target Raspberry Pi & executed on boot.
+`setup.sh` copies `rc.local` to the /etc directory of the Raspberry Pi. On every boot, `rc.local` waits for the network, clones this repository & starts the Python script.
 
 On start, Bridger Bowl's graphql endpoint is queried for new snow at the `bridger` station. If there isn't any, it's queried for wind gusts at the `alpine` station.
 
